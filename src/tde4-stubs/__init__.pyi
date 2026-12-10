@@ -12753,7 +12753,9 @@ def setPGroupPosition3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 	Contract:
 		general:
 			|Must| set the frame edit position of the point group for the given camera and frame.
-			For object and mocap point groups, this operation |must| set the position of the point group in the coordinate system of |var|`camera_id` for the given frame.
+			For object point groups, this operation |must| set the point-group position in the 3DE coordinate system associated with |var|`camera_id` for the given frame.
+			For mocap point groups, this operation |must| set the point-group position in scene coordinates for the given frame. |var|`camera_id` selects the camera/frame context but does not transform |var|`position`.
+			For object point groups, callers that start with a scene-space position |must| convert it with |func|`tde4.convertObjectPGroupTransformationWorldTo3DE` before passing it as |var|`position`.
 			For camera point groups, this operation |must| set the camera position for the given frame.
 			Callers |must_not| assume this function is a direct inverse of |func|`tde4.getPGroupPosition3D`; getter values are obtained through type-specific filtered/scaled paths.
 	Parameters:
@@ -12764,9 +12766,7 @@ def setPGroupPosition3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 		frame:
 			Frame index where the position is updated.
 		position:
-			Target 3D position vector.
-			For object and mocap point groups, |var|`position` represents the point-group position in the coordinate system of |var|`camera_id`.
-			For the camera point group, |var|`position` represents the camera position in world coordinates.
+			Target 3D position vector. For an object point group, |var|`position` is the point-group position in the 3DE coordinate system associated with |var|`camera_id`; convert a scene-space position with |func|`tde4.convertObjectPGroupTransformationWorldTo3DE` first. For a mocap point group, |var|`position` is the point-group position in scene coordinates, and |var|`camera_id` only selects the camera/frame context. For the camera point group, |var|`position` represents the camera position in world coordinates.
 	Returns:
 		|None|
 	Raises:
@@ -12789,7 +12789,7 @@ def setPGroupPosition3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 		Todo:
 			Detailed explanation on the LSF-solver compensation mechanism, and its limitations.
 	See_also:
-		tde4.getPGroupPosition3D, tde4.setPGroupRotation3D, tde4.setPGroupScale3D, tde4.getPGroupEditCurveGlobalSpace, tde4.filterPGroup, tde4.getPGroupType
+		tde4.getPGroupPosition3D, tde4.setPGroupRotation3D, tde4.setPGroupScale3D, tde4.getPGroupEditCurveGlobalSpace, tde4.filterPGroup, tde4.getPGroupType, tde4.convertObjectPGroupTransformationWorldTo3DE
 	"""
 	return None
 
@@ -12803,7 +12803,9 @@ def setPGroupRotation3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 	Contract:
 		general:
 			|Must| set the frame edit rotation of the point group for the given camera and frame.
-			For object and mocap point groups, this operation |must| set the rotation of the point group in the coordinate system of |var|`camera_id` for the given frame.
+			For object point groups, this operation |must| set the point-group rotation in the 3DE coordinate system associated with |var|`camera_id` for the given frame.
+			For mocap point groups, this operation |must| set the point-group rotation in scene coordinates for the given frame. |var|`camera_id` selects the camera/frame context but does not transform |var|`rotation`.
+			For object point groups, callers that start with a scene-space transform |must| convert it with |func|`tde4.convertObjectPGroupTransformationWorldTo3DE` before passing its returned matrix as |var|`rotation`.
 			For camera point groups, this operation |must| set the camera rotation for the given frame.
 			Callers |must_not| assume this function is a direct inverse of |func|`tde4.getPGroupRotation3D`; getter values are obtained through type-specific filtered/scaled paths.
 	Parameters:
@@ -12814,9 +12816,7 @@ def setPGroupRotation3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 		frame:
 			Frame index where the rotation is updated.
 		rotation:
-			Target 3x3 rotation matrix.
-			For object and mocap point groups, |var|`rotation` represents the point-group rotation in the coordinate system of |var|`camera_id`.
-			For the camera point group, |var|`rotation` represents the camera rotation in world coordinates.
+			Target 3x3 rotation matrix. For an object point group, |var|`rotation` is the point-group rotation in the 3DE coordinate system associated with |var|`camera_id`; convert a scene-space transform with |func|`tde4.convertObjectPGroupTransformationWorldTo3DE` first and use its returned matrix. For a mocap point group, |var|`rotation` is the point-group rotation in scene coordinates, and |var|`camera_id` only selects the camera/frame context. For the camera point group, |var|`rotation` represents the camera rotation in world coordinates.
 	Returns:
 		|None|
 	Raises:
@@ -12839,7 +12839,7 @@ def setPGroupRotation3D(pgroup_id: PGroupID_t, camera_id: CameraID_t, frame: int
 		Todo:
 			Detailed explanation on the LSF-solver compensation mechanism, and its limitations.
 	See_also:
-		tde4.getPGroupRotation3D, tde4.setPGroupPosition3D, tde4.setPGroupScale3D, tde4.getPGroupEditCurveGlobalSpace, tde4.filterPGroup, tde4.getPGroupType
+		tde4.getPGroupRotation3D, tde4.setPGroupPosition3D, tde4.setPGroupScale3D, tde4.getPGroupEditCurveGlobalSpace, tde4.filterPGroup, tde4.getPGroupType, tde4.convertObjectPGroupTransformationWorldTo3DE
 	"""
 	return None
 
