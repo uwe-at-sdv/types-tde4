@@ -1,5 +1,5 @@
-![License](https://img.shields.io/badge/license-BSD--2--Clause-blue)
-[![Version](https://img.shields.io/badge/version-_VERSION_-orange)](pyproject.toml)
+![License](https://img.shields.io/badge/license-BSD--2--Clause-EEEAE0)
+![Version](https://img.shields.io/badge/version-_VERSION_-D4AF37)
 [![Related](https://img.shields.io/badge/3DE4-3dequalizer.com-brightgreen)](https://3dequalizer.com/)
 [![Related](https://img.shields.io/badge/WTRL-Waterloo--Docstrings-932725)](https://github.com/uwe-at-sdv/sdv_doc_waterloo)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
