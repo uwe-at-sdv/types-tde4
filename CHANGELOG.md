@@ -6,6 +6,10 @@ Format:
 	* Summary.
 
 #----- extend here --------------------------------------------#
+- 0.1.18 [2026-12-10]:
+	* Packaging
+- 0.1.17 [2026-12-10]:
+	* Correct coordinate-system documentation for point-group transforms.
 - 0.1.16 [2026-07-15]:
 	* Packaging details
 - 0.1.15 [2026-07-15]:

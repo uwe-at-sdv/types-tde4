@@ -37,9 +37,16 @@ esac
 
 echo "TARGET: ${TARGET}"
 
-VERSION=$(awk -F '"' '/^version = / { print $2; exit }' "${PACKAGE_DIR}/pyproject.toml")
+VERSION_FILE="${PACKAGE_DIR}/VERSION"
+
+if [[ ! -f "${VERSION_FILE}" ]]; then
+	echo "Could not read project version from ${VERSION_FILE}"
+	exit 1
+fi
+
+VERSION=$(tr -d '\r\n' < "${VERSION_FILE}")
 if [[ -z "${VERSION}" ]]; then
-	echo "Could not read project version from ${PACKAGE_DIR}/pyproject.toml"
+	echo "Could not read project version from ${VERSION_FILE}"
 	exit 1
 fi
 echo "Version: ${VERSION}"
